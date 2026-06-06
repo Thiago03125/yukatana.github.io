@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Archivos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #181818;
+    --border: #2a2a2a;
+    --accent: #c8f542;
+    --accent-dim: #9fbe2d;
+    --text: #f0f0f0;
+    --muted: #888;
+    --hover: #1f1f1f;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    padding: 3rem 2rem;
+  }
+
+  header {
+    max-width: 760px;
+    margin: 0 auto 3rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .file-count {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .file-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .file-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .file-item:hover {
+    background: var(--hover);
+    border-color: #3a3a3a;
+    transform: translateX(2px);
+  }
+
+  .file-item:hover::before { opacity: 1; }
+
+  .file-icon {
+    font-size: 20px;
+    width: 32px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .file-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .file-name {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text);
+  }
+
+  .file-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .file-arrow {
+    color: var(--muted);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: color 0.15s, transform 0.15s;
+  }
+
+  .file-item:hover .file-arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin: 2rem 0 0.75rem;
+  }
+
+  .section-label:first-child { margin-top: 0; }
+
+  /* ============================================
+     ✏️  AGREGA TUS ARCHIVOS AQUÍ
+     ============================================
+     Copia tus archivos en la misma carpeta que
+     este index.html y luego edita la lista de
+     abajo: cambia el href, el nombre y el tipo.
+
+     Iconos disponibles por tipo:
+     🖼️  imagen   📄 documento   🎵 audio
+     🎬 video    📦 zip/archivo  💾 otros
+  ============================================ */
+
+  footer {
+    max-width: 760px;
+    margin: 3rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .accent { color: var(--accent); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .file-item {
+    animation: fadeUp 0.3s ease both;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">mis <span>archivos</span></div>
+  <div class="file-count" id="count">— archivos</div>
+</header>
+
+<div class="container">
+
+  <!-- ============================================================
+       INSTRUCCIONES:
+       1. Pon tus archivos en la MISMA carpeta que este index.html
+       2. Duplica un bloque <a class="file-item"> por cada archivo
+       3. Cambia el href="NOMBRE_DEL_ARCHIVO.ext"
+       4. Cambia el nombre visible y el tipo
+  ============================================================ -->
+
+  <div class="section-label">jar</div>
+  <div class="file-list" id="list-imagenes">
+
+    <a href="archivos/fancymenu_fabric_3.9.1_MC_1.20.1.jar" download class="file-item">
+      <div class="file-icon">📦</div>
+      <div class="file-info">
+        <div class="file-name">Fancy menu</div>
+        <div class="file-meta">mod · jar</div>
+      </div>
+      <div class="file-arrow">→</div>
+    </a>
+
+    <a href="archivos/Wallpaper Spiderman for mac.jpg" download class="file-item">
+      <div class="file-icon">🖼️</div>
+      <div class="file-info">
+        <div class="file-name">banner.png</div>
+        <div class="file-meta">imagen · png</div>
+      </div>
+      <div class="file-arrow">→</div>
+    </a>
+
+  </div>
+
+  <div class="section-label">Documentos</div>
+  <div class="file-list" id="list-docs">
+
+    <a href="archivos/valoria 1.png" download class="file-item">
+      <div class="file-icon">🖼️</div>
+      <div class="file-info">
+        <div class="file-name">icon</div>
+        <div class="file-meta">imagen · pdf</div>
+      </div>
+      <div class="file-arrow">→</div>
+    </a>
+
+        <a href="archivos/valoria 1.png" download class="file-item">
+      <div class="file-icon">🖼️</div>
+      <div class="file-info">
+        <div class="file-name">icon</div>
+        <div class="file-meta">imagen · pdf</div>
+      </div>
+      <div class="file-arrow">→</div>
+    </a>
+
+        <a href="archivos/valoria 1.png" download class="file-item">
+      <div class="file-icon">🖼️</div>
+      <div class="file-info">
+        <div class="file-name">icon</div>
+        <div class="file-meta">imagen · pdf</div>
+      </div>
+      <div class="file-arrow">→</div>
+    </a>
+
+        <a href="archivos/valoria 1.png" download class="file-item">
+      <div class="file-icon">🖼️</div>
+      <div class="file-info">
+        <div class="file-name">icon</div>
+        <div class="file-meta">imagen · pdf</div>
+      </div>
+      <div class="file-arrow">→</div>
+    </a>
+
+        <a href="archivos/valoria 1.png" download class="file-item">
+      <div class="file-icon">🖼️</div>
+      <div class="file-info">
+        <div class="file-name">icon</div>
+        <div class="file-meta">imagen · pdf</div>
+      </div>
+      <div class="file-arrow">→</div>
+    </a>
+
+        <a href="archivos/valoria 1.png" download class="file-item">
+      <div class="file-icon">🖼️</div>
+      <div class="file-info">
+        <div class="file-name">icon</div>
+        <div class="file-meta">imagen · pdf</div>
+      </div>
+      <div class="file-arrow">→</div>
+    </a>
+
+        <a href="archivos/valoria 1.png" download class="file-item">
+      <div class="file-icon">🖼️</div>
+      <div class="file-info">
+        <div class="file-name">icon</div>
+        <div class="file-meta">imagen · pdf</div>
+      </div>
+      <div class="file-arrow">→</div>
+    </a>
+
+        <a href="archivos/valoria 1.png" download class="file-item">
+      <div class="file-icon">🖼️</div>
+      <div class="file-info">
+        <div class="file-name">icon</div>
+        <div class="file-meta">imagen · pdf</div>
+      </div>
+      <div class="file-arrow">→</div>
+    </a>
+
+
+<script>
+  const items = document.querySelectorAll('.file-item');
+  document.getElementById('count').textContent = items.length + ' archivos';
+
+  items.forEach((el, i) => {
+    el.style.animationDelay = (i * 40) + 'ms';
+  });
+
+  const now = new Date();
+  document.getElementById('ts').textContent =
+    now.toLocaleDateString('es', { day:'2-digit', month:'short', year:'numeric' });
+</script>
+
+</body>
+</html>
